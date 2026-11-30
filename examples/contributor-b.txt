@@ -1,0 +1,3 @@
+Synthetic contribution B: finality and readback implementation note.
+Require FINALIZED consensus status and successful contract execution. Verify transaction sender and destination. Decode the specific returned project identifier, then read that record instead of a global latest identifier. Show a failure rather than a completed result when readback does not match the request.
+This artifact contributes the verification portion of the shared SDK guide. It is documentation, not an independently executed test report.

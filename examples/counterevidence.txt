@@ -1,0 +1,2 @@
+Synthetic counterevidence: scope of documentation contributions.
+Contribution A describes fee estimation and transaction submission. Contribution B describes consensus finality and exact-record readback. Neither artifact contains an executable integration test. A criterion demanding executed test coverage should not treat either prose description as an independently verified test run.

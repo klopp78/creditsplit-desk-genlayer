@@ -1,0 +1,3 @@
+Synthetic contribution A: fee-aware transaction implementation note.
+Estimate fees before signing the write. Include distribution and feeValue from that estimate in writeContract. Preserve the resulting transaction hash before waiting for finality. Do not repeat a write when polling fails; inspect the original hash instead.
+This artifact contributes the transaction-submission portion of the shared SDK guide. It is documentation, not proof that a transaction has executed.

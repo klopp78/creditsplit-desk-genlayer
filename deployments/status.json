@@ -1,0 +1,17 @@
+{
+  "project": "CreditSplit Desk for GenLayer",
+  "checkedAt": "2026-11-30",
+  "stage": "local-tests-and-browser-preview",
+  "contractVersion": "creditsplit.v1",
+  "network": "studionet",
+  "chainId": 61999,
+  "contract": null,
+  "githubRepository": "https://github.com/klopp78/creditsplit-desk-genlayer",
+  "publicSite": null,
+  "portalSubmission": null,
+  "localPreview": "http://127.0.0.1:3017/",
+  "directModeTestsPassed": 29,
+  "frontendTestsPassed": 15,
+  "browserQA": "Desktop screenshot and 390x844 responsive screenshot inspected; no horizontal overflow. No wallet or live contract workflow tested yet.",
+  "notes": "Public repository created with user authorization. No deployment, live workflow or submission claimed. Testnet deployment still pending."
+}
