@@ -62,11 +62,12 @@ def model(a=4, b=2):
         for addr, s in ((A, a), (B, b))]}
 
 
-def mocks(vm, result=None, body=DOC, status=200):
+def mocks(vm, result=None, body=DOC, status=200, review=None):
     vm.clear_mocks()
     for url, content in [(URL_A, body), (URL_B, DOC + " B"), (URL_C, DOC)]:
         vm.mock_web(re.escape(url), {"status": status, "body": content})
-    vm.mock_llm(".*", json.dumps(json.dumps(result if result is not None else model())))
+    vm.mock_llm("CREDITSPLIT_REVIEW", json.dumps(json.dumps({"supported": True} if review is None else review)))
+    vm.mock_llm("Assess contribution credit", json.dumps(json.dumps(result if result is not None else model())))
 
 
 def scored(vm, c):
@@ -217,8 +218,39 @@ def test_validator_recomputes_all_exported_fields(env):
     for v in mutations:
         assert vm.run_validator(leader_result=json.dumps(v, sort_keys=True, separators=(",", ":"))) is False
     assert vm.run_validator(leader_result="broken") is False
-    mocks(vm, model(1, 4))
+    mocks(vm, review={"supported": False})
     assert vm.run_validator() is False
+
+
+def test_validator_accepts_different_valid_quotation_without_regeneration(env):
+    vm, c = env
+    _, _, receipt = scored(vm, c)
+    proposal = copy.deepcopy(receipt["assessment"])
+    proposal["findings"][0]["quotes"][0] = "validates every consensus field."
+    assert vm.run_validator(leader_result=json.dumps(proposal, sort_keys=True, separators=(",", ":"))) is True
+
+
+@pytest.mark.parametrize("review", [{"supported": False}, {"supported": "true"},
+    {"supported": True, "extra": True}, {"approve": True}, [], "malformed"])
+def test_validator_requires_strict_independent_review(env, review):
+    vm, c = env
+    scored(vm, c)
+    mocks(vm, review=review)
+    assert vm.run_validator() is False
+
+
+def test_validator_rejects_fabricated_quotes_and_recomputed_inflated_allocation(env):
+    vm, c = env
+    _, _, receipt = scored(vm, c)
+    proposal = copy.deepcopy(receipt["assessment"])
+    proposal["findings"][0]["quotes"][0] = "An invented quotation with no matching source text."
+    assert vm.run_validator(leader_result=json.dumps(proposal, sort_keys=True, separators=(",", ":"))) is False
+    proposal = copy.deepcopy(receipt["assessment"])
+    proposal["findings"][1]["scores"] = [4, 4, 4]
+    proposal["allocation"] = [{"address": A, "points": 20, "basis_points": 5000},
+                              {"address": B, "points": 20, "basis_points": 5000}]
+    mocks(vm, review={"supported": False})
+    assert vm.run_validator(leader_result=json.dumps(proposal, sort_keys=True, separators=(",", ":"))) is False
 
 
 def test_inconclusive_retry_limit_and_historical_discovery(env):

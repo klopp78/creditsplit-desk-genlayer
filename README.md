@@ -4,18 +4,18 @@ Challengeable contribution-attribution decisions for small teams of 2–5 named 
 
 ## Current status
 
-Public repository: https://github.com/klopp78/creditsplit-desk-genlayer . Local implementation has 29 official Direct Mode tests and 15 frontend tests passing. Public CI passed for source commit `b18f6a73a1e2212334cf1e4df7957304b3a700de`.
+Public repository: https://github.com/klopp78/creditsplit-desk-genlayer . Local repair has 37 official Direct Mode tests and 17 frontend tests passing. Public CI passed for the earlier source commit `b18f6a73a1e2212334cf1e4df7957304b3a700de`; the repair requires a new CI run and source-matched deployment.
 
 Source-matched Studionet deployment: [0x50d5a5A29Ee7f7dc3143508525A8B7e627478067](https://explorer-studio.genlayer.com/address/0x50d5a5A29Ee7f7dc3143508525A8B7e627478067). [Deploy transaction](https://explorer-studio.genlayer.com/tx/0xf4da4268b635253a35d600dcdf951e0efffffd0b5ba3de749afc7f0f31805a27) finalized successfully on November 30, 2026. Full deployed source equals the pinned repository source after CRLF/terminal-newline normalization; both are 15,758 characters. Version readback is `creditsplit.v1`.
 
-The live contribution/challenge/allocation workflow is **not yet demonstrated**. No public demo site or Portal submission is claimed. Deployment alone does not establish the subjective consensus path.
+Two authenticated test-wallet contributions finalized, but [the first live assessment](https://explorer-studio.genlayer.com/tx/0x5d4c62b1f0a254d4b127aab7f5983a180c7d1a01aa9159171a1cd07e207d7a79) ended with UNDETERMINED consensus: three validators disagreed. A FINALIZED transaction status and leader SUCCESS did not mean the assessment was accepted. The project remained collecting with no stored round. The local repair replaces identical-quotation regeneration with independent source verification and strict review of the entire proposed decision. **This repair is not deployed yet.** The complete workflow is not yet demonstrated; no public demo site or Portal submission is claimed.
 
 ## Workflow
 
 1. Create a project with a fixed objective, named contributor roster, three rubric criteria, deadline and challenge window. Criteria weights are 40/40/20.
 2. Each named contributor submits their own claim and a public HTTPS raw UTF-8 artifact with its SHA-256. Submissions are immutable. Claims are authenticated to a wallet, not proven external authorship.
 3. After the submission deadline, any caller can trigger assessment. Validators independently fetch every full artifact (40–12,000 bytes), verify each pin and assess evidence against the stored rubric inside `gl.vm.run_nondet`.
-4. Validators must agree on the full exported result, including snapshots, hashes, quoted evidence and all scores. Exact comparison is deliberately fail-closed; divergent legitimate judgments can prevent consensus. Use concise, stable raw documents.
+4. Each validator re-fetches and exactly compares the complete snapshots and commitments, validates every score/quote schema and exact quotation against its artifact, and recomputes allocation. Its own model then reviews every proposed score, contextual quotation and challenge against the fixed rubric. It must return the strict boolean approval schema; any disagreement or malformed response rejects the proposal. Validators do not need to regenerate identical quotation wording. This remains subjective consensus, not objective proof; legitimate disagreement can prevent acceptance.
 5. A deterministic largest-remainder calculation converts supported rubric scores into exactly 10,000 basis points. Ties use wallet order. No model-provided payout amount is accepted.
 6. Any named contributor can challenge once with a named target, rationale and pinned counterevidence. Multiple contributors can challenge; there is no sole first-caller slot. Reassessment includes every challenge and starts a fresh challenge window on success.
 7. Finalization after the challenge window binds the accepted round and allocation. Inconclusive/stalled projects can close after the recovery deadline, or after three assessment rounds. This closes an attribution attempt, not a funds position. No funds can be locked here.

@@ -1,7 +1,7 @@
 {
   "project": "CreditSplit Desk for GenLayer",
   "checkedAt": "2026-11-30",
-  "stage": "deployed-finalized-workflow-not-yet-demonstrated",
+  "stage": "consensus-repair-tested-awaiting-new-deployment",
   "contractVersion": "creditsplit.v1",
   "network": "studionet",
   "chainId": 61999,
@@ -16,6 +16,21 @@
   "sourceMatches": true,
   "sourceComparison": "GitHub raw commit and Explorer complete code both 15758 characters; equal after CRLF and terminal newline normalization",
   "versionReadback": "creditsplit.v1 (Studio State selector Finalized)",
+  "demoProject": "csp_07e2182c7ce797965d6629da30c01721a9fee88c3093570d375828d1e7e8ba53",
+  "demoCreateTransaction": "0xd7926e11b05db921a01948e4640562dac6745518af172428da868ca4901dc924",
+  "demoState": "collecting, zero contributions; create finalized and specific record read back",
+  "demoSubmissionDeadline": 1796033781,
+  "remainingDemoAuthorization": "User explicitly confirmed the two existing Studio test accounts' create/contribute/assess/challenge/reassess/finalize batch, test GEN fees only and no asset transfers. Prior expired project preserved.",
+  "activeDemoProject": "csp_5cf195f612d97d20d35b738caf6f9987355e19f44c027a9b319871a0d73295d7",
+  "activeDemoCreateTransaction": "0x30f7f12b0abd498b0279d200216ddad70d6c7a3ccd4b3eaac0d024f45a50a878",
+  "activeDemoContributionTransactions": [
+    "0xea73b9805d23ef125dd37667a0f091f2078a1530db98855416b564029dba7c09",
+    "0x3186cc15bcada7a32f4a87d7754568227adaa588c13fcba1e3196dfa7b5a35a3"
+  ],
+  "activeDemoContributionsStatus": "Both FINALIZED; specific Finalized project readback contains both authenticated contributions",
+  "activeDemoAssessmentTransaction": "0x5d4c62b1f0a254d4b127aab7f5983a180c7d1a01aa9159171a1cd07e207d7a79",
+  "activeDemoAssessmentStatus": "FINALIZED with UNDETERMINED consensus; three validators Disagree. Leader SUCCESS did not persist a round. Finalized project readback remains collecting with empty round_ids. Do not resend unchanged assessment.",
+  "localRepair": "Validators independently re-fetch and compare exact snapshots, validate all score and quotation fields and recompute allocation; strict independent model review must approve every proposed finding. Does not regenerate identical quotation wording. Not deployed yet.",
   "githubRepository": "https://github.com/klopp78/creditsplit-desk-genlayer",
   "sourceCommit": "b18f6a73a1e2212334cf1e4df7957304b3a700de",
   "ciRun": "https://github.com/klopp78/creditsplit-desk-genlayer/actions/runs/46378951623",
@@ -23,8 +38,8 @@
   "publicSite": null,
   "portalSubmission": null,
   "localPreview": "http://127.0.0.1:3017/",
-  "directModeTestsPassed": 29,
-  "frontendTestsPassed": 15,
-  "browserQA": "Desktop screenshot and 390x844 responsive screenshot inspected; no horizontal overflow. No wallet or live contract workflow tested yet.",
+  "directModeTestsPassed": 37,
+  "frontendTestsPassed": 17,
+  "browserQA": "Desktop/mobile layouts inspected. Actual browser reader now verifies contract version and loads both demo records and authenticated contributions from Finalized state. Fixed checksum address RPC lookup bug with regression test. Browser wallet writes not yet tested.",
   "notes": "User authorized import and deployment. Visible label.input-label click opened file chooser; no permission change needed. Imported source, deployed new instance in Normal Full Consensus on Studio v0.123.3. Explorer FINALIZED, successful leader/agreeing validator executions. No full contribution lifecycle, public site or Portal submission claimed. Existing VaaS/TaskAcceptance files not overwritten; old blank credit_split.py remains alongside imported file."
 }

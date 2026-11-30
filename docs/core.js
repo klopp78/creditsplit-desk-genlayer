@@ -57,7 +57,7 @@ export async function verifyRound(receipt, id) {
 
 export class CreditAdapter {
   constructor(contract, provider, deps) {
-    this.contract = address(contract); this.provider = provider; this.deps = deps;
+    this.contract = deps.toChecksumAddress(address(contract)); this.provider = provider; this.deps = deps;
     this.reader = deps.createClient({ chain: deps.chain });
   }
   async identity() {
@@ -93,7 +93,7 @@ export class CreditAdapter {
     return this.finish(pending);
   }
   async finish(pending) {
-    if (address(pending.contract) !== this.contract) throw Error('Pending transaction belongs to another contract.');
+    if (address(pending.contract) !== address(this.contract)) throw Error('Pending transaction belongs to another contract.');
     const tx = await this.reader.waitForTransactionReceipt({ hash: pending.hash, waitUntil: 'finalized', fullTransaction: true, retries: 180, interval: 3000 });
     assertFinal(tx, pending.hash, this.contract, pending.account);
     const result = decodeReturn(tx, this.deps.decode);

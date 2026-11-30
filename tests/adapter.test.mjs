@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { abi } from 'genlayer-js';
+import { getAddress } from 'viem';
 import { CreditAdapter, assertFinal, decodeReturn, canonical, sha, verifyRound, verifyProject } from '../docs/core.js';
 
 const A = '0x' + '1'.repeat(40), B = '0x' + '2'.repeat(40), C = '0x' + '3'.repeat(40);
@@ -27,7 +28,7 @@ function fake(p, final = tx(p.id)) {
     readContract: async call => { calls.push(['read', call]); if (call.functionName === 'get_version') return 'creditsplit.v1'; return JSON.stringify(p); },
   };
   const provider = { request: async ({ method }) => method === 'eth_chainId' ? '0xf22f' : [A] };
-  const adapter = new CreditAdapter(C, provider, { createClient: () => client, chain: { id: 61999 }, finalVariant: 'latest-final', decode: b => abi.calldata.decode(b) });
+  const adapter = new CreditAdapter(C, provider, { createClient: () => client, chain: { id: 61999 }, toChecksumAddress: getAddress, finalVariant: 'latest-final', decode: b => abi.calldata.decode(b) });
   return { adapter, calls, client, provider };
 }
 function createArgs(p) {
@@ -54,6 +55,7 @@ for (const [name, changes] of [
   ['wrong contract', { to_address: B }],
   ['wrong hash', { hash: '0x' + 'b'.repeat(64) }],
   ['failed outcome', { lifecycle: { state: 'finalized', outcome: 'rejected' } }],
+  ['finalized leader success but undetermined consensus', { lifecycle: { state: 'finalized', outcome: 'undetermined' } }],
 ]) test(name, () => assert.throws(() => assertFinal(tx('x', changes), HASH, C, A)));
 test('changed account or chain blocks sending', async () => {
   const p = await fixture(), { adapter, provider, calls } = fake(p);
@@ -99,4 +101,12 @@ test('round requires full snapshot and bundle commitments', async () => {
 test('pending readback is bound to its original contract', async () => {
   const { adapter } = fake(await fixture());
   await assert.rejects(adapter.finish({ contract: B }), /another contract/);
+});
+test('RPC boundary preserves EIP-55 checksum even when input was lowercase', async () => {
+  const rpcCalls = [];
+  const client = { readContract: async args => { rpcCalls.push(args); return 'creditsplit.v1'; } };
+  const adapter = new CreditAdapter('0x50d5a5a29ee7f7dc3143508525a8b7e627478067', null,
+    { createClient: () => client, chain: { id: 61999 }, toChecksumAddress: getAddress });
+  await adapter.identity();
+  assert.equal(rpcCalls[0].address, '0x50d5a5A29Ee7f7dc3143508525A8B7e627478067');
 });
