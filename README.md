@@ -4,7 +4,11 @@ Challengeable contribution-attribution decisions for small teams of 2–5 named 
 
 ## Current status
 
-Public repository: https://github.com/klopp78/creditsplit-desk-genlayer . Local implementation has 29 official Direct Mode tests and 15 frontend tests passing. No deployment, live consensus transaction or Portal submission is claimed yet. `docs/deployment.json` is intentionally empty until a source-matched Studionet deployment is verified.
+Public repository: https://github.com/klopp78/creditsplit-desk-genlayer . Local implementation has 29 official Direct Mode tests and 15 frontend tests passing. Public CI passed for source commit `b18f6a73a1e2212334cf1e4df7957304b3a700de`.
+
+Source-matched Studionet deployment: [0x50d5a5A29Ee7f7dc3143508525A8B7e627478067](https://explorer-studio.genlayer.com/address/0x50d5a5A29Ee7f7dc3143508525A8B7e627478067). [Deploy transaction](https://explorer-studio.genlayer.com/tx/0xf4da4268b635253a35d600dcdf951e0efffffd0b5ba3de749afc7f0f31805a27) finalized successfully on November 30, 2026. Full deployed source equals the pinned repository source after CRLF/terminal-newline normalization; both are 15,758 characters. Version readback is `creditsplit.v1`.
+
+The live contribution/challenge/allocation workflow is **not yet demonstrated**. No public demo site or Portal submission is claimed. Deployment alone does not establish the subjective consensus path.
 
 ## Workflow
 
