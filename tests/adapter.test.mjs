@@ -6,10 +6,12 @@ import { CreditAdapter, assertFinal, decodeReturn, canonical, sha, verifyRound, 
 
 const A = '0x' + '1'.repeat(40), B = '0x' + '2'.repeat(40), C = '0x' + '3'.repeat(40);
 const HASH = '0x' + 'a'.repeat(64);
+const LEADER = '0x' + '4'.repeat(40);
 function tx(value, changes = {}) {
   return { hash: HASH, from_address: A, to_address: C, statusName: 'FINALIZED',
+    last_leader: LEADER,
     lifecycle: { state: 'finalized', outcome: 'accepted' }, txExecutionResultName: 'FINISHED_WITH_RETURN',
-    consensus_data: { leader_receipt: [{ result: { status: 'return', payload: { raw: [...abi.calldata.encode(value)] } } }] }, ...changes };
+    consensus_data: { leader_receipt: [{ mode: 'leader', node_config: { address: LEADER }, execution_result: 'SUCCESS', result: { status: 'return', payload: { raw: [...abi.calldata.encode(value)] } } }] }, ...changes };
 }
 async function fixture(sequence = 0) {
   const config = { schema: 'creditsplit.v1', title: 'Test project', objective: 'A concrete objective', roster: [A, B],
@@ -85,6 +87,33 @@ test('base64 return and malformed return handling', () => {
   assert.equal(decodeReturn(t, b => abi.calldata.decode(b)), 'exact');
   t.consensus_data.leader_receipt = [];
   assert.throws(() => decodeReturn(t, () => 'forged'), /unavailable/);
+});
+test('historical leader receipt ignores appended idle validator', () => {
+  const t = tx('exact');
+  t.consensus_data.leader_receipt.push({ mode: 'validator', node_config: { address: LEADER }, execution_result: 'ERROR', result: { status: 'contract_error', payload: 'idle' } });
+  assert.equal(decodeReturn(t, b => abi.calldata.decode(b)), 'exact');
+});
+test('final leader identity selects no earlier or unrelated leader', () => {
+  const t = tx('exact');
+  const old = structuredClone(t.consensus_data.leader_receipt[0]);
+  old.node_config.address = B;
+  old.result.payload.raw = [...abi.calldata.encode('wrong')];
+  t.consensus_data.leader_receipt.push(old);
+  assert.equal(decodeReturn(t, b => abi.calldata.decode(b)), 'exact');
+  t.last_leader = A;
+  assert.throws(() => decodeReturn(t, b => abi.calldata.decode(b)), /unavailable/);
+});
+test('ambiguous final leader results fail closed', () => {
+  const t = tx('exact');
+  t.consensus_data.leader_receipt.push(structuredClone(t.consensus_data.leader_receipt[0]));
+  assert.throws(() => decodeReturn(t, b => abi.calldata.decode(b)), /ambiguous/);
+});
+test('failed leader cannot fall back to a successful validator', () => {
+  const t = tx('exact');
+  const validator = structuredClone(t.consensus_data.leader_receipt[0]); validator.mode = 'validator';
+  t.consensus_data.leader_receipt[0].execution_result = 'ERROR';
+  t.consensus_data.leader_receipt.push(validator);
+  assert.throws(() => decodeReturn(t, b => abi.calldata.decode(b)), /failed/);
 });
 test('round requires full snapshot and bundle commitments', async () => {
   const p = await fixture(), artifact = 'A complete, public contribution artifact.';

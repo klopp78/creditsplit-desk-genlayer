@@ -21,7 +21,12 @@ export function assertFinal(tx, hash, contract, account) {
 }
 export function decodeReturn(tx, decode) {
   const receipts = tx.consensus_data?.leader_receipt;
-  const result = Array.isArray(receipts) ? receipts.at(-1)?.result : undefined;
+  let leaders = Array.isArray(receipts) ? receipts.filter(r => r.mode === 'leader') : [];
+  if (tx.last_leader) leaders = leaders.filter(r => address(r.node_config?.address) === address(tx.last_leader));
+  if (leaders.length !== 1) throw Error('Finalized leader return unavailable or ambiguous; retain the transaction hash.');
+  const leader = leaders[0];
+  if (leader.execution_result && leader.execution_result !== 'SUCCESS') throw Error('Finalized leader execution failed.');
+  const result = leader.result;
   let bytes;
   if (result?.status === 'return' && Array.isArray(result.payload?.raw)) bytes = Uint8Array.from(result.payload.raw);
   else if (typeof result === 'string') {

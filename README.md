@@ -4,11 +4,11 @@ Challengeable contribution-attribution decisions for small teams of 2–5 named 
 
 ## Current status
 
-Public repository: https://github.com/klopp78/creditsplit-desk-genlayer . Local repair has 37 official Direct Mode tests and 17 frontend tests passing. Public CI passed for the earlier source commit `b18f6a73a1e2212334cf1e4df7957304b3a700de`; the repair requires a new CI run and source-matched deployment.
+Public repository: https://github.com/klopp78/creditsplit-desk-genlayer . Repair has 37 official Direct Mode tests and 21 frontend tests passing locally. [Public CI passed](https://github.com/klopp78/creditsplit-desk-genlayer/actions/runs/46404402690) for contract source commit `c4a6bd995010f102488253277c03a5ee630e95ff` (37 contract / 17 frontend tests at that commit). Four additional frontend tests cover historical leader receipts and ambiguous/failed leader rejection.
 
-Source-matched Studionet deployment: [0x50d5a5A29Ee7f7dc3143508525A8B7e627478067](https://explorer-studio.genlayer.com/address/0x50d5a5A29Ee7f7dc3143508525A8B7e627478067). [Deploy transaction](https://explorer-studio.genlayer.com/tx/0xf4da4268b635253a35d600dcdf951e0efffffd0b5ba3de749afc7f0f31805a27) finalized successfully on November 30, 2026. Full deployed source equals the pinned repository source after CRLF/terminal-newline normalization; both are 15,758 characters. Version readback is `creditsplit.v1`.
+Current source-matched Studionet deployment: [0xf0F524E48d71eD485c83db168404e4D2252eDB39](https://explorer-studio.genlayer.com/address/0xf0F524E48d71eD485c83db168404e4D2252eDB39). [Deploy transaction](https://explorer-studio.genlayer.com/tx/0xd4d03593d785d5ced7a2da716f1cf97652a129eef2b47922100fb8702e890814) finalized with accepted consensus on November 30, 2026. Full deployed source equals pinned repository source after CRLF/terminal-newline normalization; both are 19,617 characters. Finalized version readback is `creditsplit.v1`. Older deployment `0x50d5a5A29Ee7f7dc3143508525A8B7e627478067` is preserved but superseded.
 
-Two authenticated test-wallet contributions finalized, but [the first live assessment](https://explorer-studio.genlayer.com/tx/0x5d4c62b1f0a254d4b127aab7f5983a180c7d1a01aa9159171a1cd07e207d7a79) ended with UNDETERMINED consensus: three validators disagreed. A FINALIZED transaction status and leader SUCCESS did not mean the assessment was accepted. The project remained collecting with no stored round. The local repair replaces identical-quotation regeneration with independent source verification and strict review of the entire proposed decision. **This repair is not deployed yet.** The complete workflow is not yet demonstrated; no public demo site or Portal submission is claimed.
+The repaired deployment completed create, two authenticated contributions, assess, challenge, reassess and finalize. [Finalization](https://explorer-studio.genlayer.com/tx/0xe4e9c29096dbf5df56527a605bd542a38e11037be8b9833ccf13d737e55a6fb2) was accepted and finalized after the challenge deadline. Project `csp_ac7f4f50c43aa826f7b8982d813751a5f12c97cb843974ea207093f0defa5b05` is finalized, with two immutable historical rounds, three verified snapshots and 50/50 advisory allocation. One reassessment was rejected before a retry achieved consensus; that failed transaction is preserved. The [old deployment's assessment](https://explorer-studio.genlayer.com/tx/0x5d4c62b1f0a254d4b127aab7f5983a180c7d1a01aa9159171a1cd07e207d7a79) also remains visible. FINALIZED plus leader SUCCESS alone does not mean accepted consensus. No public demo site or Portal submission is claimed yet. Studio sent the demo writes; the production adapter's actual read/finality/hash verification was tested against their transactions. Browser wallet signing and successful browser download output have not been verified.
 
 ## Workflow
 
@@ -39,9 +39,12 @@ pip install -r requirements-test.txt
 python -m pytest tests/test_direct.py -q
 npm ci
 npm test
+node scripts/verify-live.mjs
 ```
 
 Direct Mode executes the submitted contract through the official `genlayer-test==0.30.0` engine. Web and LLM responses are mocked to exercise adversarial paths; these tests do not establish live multi-validator agreement. Public CI runs both suites after publication.
+
+`scripts/verify-live.mjs` is a separate read-only public-network check of `deployments/live-workflow.json`. It verifies all seven accepted transaction hashes, finality, execution, sender/destination and exact returns, then both round commitments, all three snapshots and the final allocation hash. It never signs or submits a write. Fixtures are synthetic and both test accounts belong to one operator, not independent users or evidence of adoption.
 
 ## Browser integration
 

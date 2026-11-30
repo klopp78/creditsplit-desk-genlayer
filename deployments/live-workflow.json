@@ -1,0 +1,65 @@
+{
+  "network": "studionet",
+  "chainId": 61999,
+  "contract": "0xf0F524E48d71eD485c83db168404e4D2252eDB39",
+  "sourceCommit": "c4a6bd995010f102488253277c03a5ee630e95ff",
+  "sourceMatches": true,
+  "demonstration": "Synthetic documentation fixtures submitted by two existing Studio test accounts controlled by one operator. Not independent users, verified authorship, executed test reports or payment.",
+  "projectId": "csp_ac7f4f50c43aa826f7b8982d813751a5f12c97cb843974ea207093f0defa5b05",
+  "roundIds": [
+    "csr_ef0a053cb3c2941cf6bf1fe9433c8a05eadd0a9deb8e656f54ff7a63a48aceaf",
+    "csr_36554379c7c81034b72e5e595c3219d60ac009f75fca791780daf3a648db9a4a"
+  ],
+  "finalHash": "6ed263106047c0974b8c057c998bb92193790f96c618d57c5ff91943a77572e7",
+  "acceptedTransactions": [
+    {
+      "method": "create_project",
+      "hash": "0x9fd9fd9ea99fcf869810607b6846611e663edbbe85772fc450f72d2f275beb61",
+      "sender": "0x1cA1256C6B1ac85dfCeFEf6FE3Fa2bAE996ec271",
+      "returnValue": "csp_ac7f4f50c43aa826f7b8982d813751a5f12c97cb843974ea207093f0defa5b05"
+    },
+    {
+      "method": "submit_contribution",
+      "hash": "0xedd7d0bf8c9474404ab72501efdfe4d984eb1c8785fe1001123d77ad6961576a",
+      "sender": "0x1cA1256C6B1ac85dfCeFEf6FE3Fa2bAE996ec271",
+      "returnValue": "csc_6a2296d52fc1b02630b63e76e63f8e03fa2ac35973aecb23430064c617519090"
+    },
+    {
+      "method": "submit_contribution",
+      "hash": "0xd68e901c6971a9b535d10560a2af87177419b2653c343167b2b8844bb15f9f68",
+      "sender": "0xE22D4Dc6865BD451411479D3A146EAFBd87D156B",
+      "returnValue": "csc_1263f201ee9a1434c094ec0ecd1c8abad27876288b4ddb84f15991ee7b2fd1c1"
+    },
+    {
+      "method": "assess_project",
+      "hash": "0x6ed465e1dae25cbdace3d86dceb523423d108e36499532dc85caf242e25d5b90",
+      "sender": "0xE22D4Dc6865BD451411479D3A146EAFBd87D156B",
+      "returnValue": "csr_ef0a053cb3c2941cf6bf1fe9433c8a05eadd0a9deb8e656f54ff7a63a48aceaf"
+    },
+    {
+      "method": "challenge_allocation",
+      "hash": "0x9995e234d78718c83ab4d31c1f53d3d97e3dce37e06cfd31ea1e15379784898b",
+      "sender": "0xE22D4Dc6865BD451411479D3A146EAFBd87D156B",
+      "returnValue": "csq_542cec5ffa6ea6b0870e34e42e63278f91498bc933f5d9383b3c1c70857bddaa"
+    },
+    {
+      "method": "assess_project",
+      "hash": "0x4cd99365902501de055820d9f766d2ec348ddcda18581ae0d53fac06aeabb0b4",
+      "sender": "0xE22D4Dc6865BD451411479D3A146EAFBd87D156B",
+      "returnValue": "csr_36554379c7c81034b72e5e595c3219d60ac009f75fca791780daf3a648db9a4a"
+    },
+    {
+      "method": "finalize_project",
+      "hash": "0xe4e9c29096dbf5df56527a605bd542a38e11037be8b9833ccf13d737e55a6fb2",
+      "sender": "0xE22D4Dc6865BD451411479D3A146EAFBd87D156B",
+      "returnValue": "6ed263106047c0974b8c057c998bb92193790f96c618d57c5ff91943a77572e7"
+    }
+  ],
+  "preservedFailedAssessment": {
+    "hash": "0x04b6b0217f1ad5a296cbd1aefc16e93b84d67c8e3f8140a71410d51308b79bd8",
+    "outcome": "FINALIZED UNDETERMINED",
+    "note": "Three validators disagreed with proposed scores. No new round persisted; project remained disputed until accepted reassessment. No validation rules or evidence were changed for retry."
+  },
+  "status": "FINALIZED accepted workflow, exact project and final hash read back in Studio and the browser app",
+  "browserExport": "Download observer stalled and browser attachment became unavailable; successful downloaded-file output is not claimed. Read-only verification uses scripts/verify-live.mjs."
+}
