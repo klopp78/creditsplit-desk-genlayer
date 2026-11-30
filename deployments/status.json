@@ -74,11 +74,14 @@
   "sourceCommit": "c4a6bd995010f102488253277c03a5ee630e95ff",
   "ciRun": "https://github.com/klopp78/creditsplit-desk-genlayer/actions/runs/46404402690",
   "ciStatus": "completed-successfully",
-  "publicSite": null,
+  "publicSite": "https://klopp78.github.io/creditsplit-desk-genlayer/",
+  "pagesRun": "https://github.com/klopp78/creditsplit-desk-genlayer/actions/runs/46422402940",
+  "publicSiteVerification": "Chrome galax public URL loaded actual app, expected contract, finalized project, 50/50 and correct final hash; no horizontal overflow (1345/1345) and stylesheet loaded",
+  "portalForm": "Projects, 7/7 required complete; four how-to steps; GitHub repo, Explorer contract and live website evidence; CAPTCHA incomplete, not submitted",
   "portalSubmission": null,
   "localPreview": "http://127.0.0.1:3017/",
   "directModeTestsPassed": 37,
   "frontendTestsPassed": 21,
   "browserQA": "Desktop/mobile layouts inspected. Actual browser reader now verifies contract version and loads both demo records and authenticated contributions from Finalized state. Fixed checksum address RPC lookup bug with regression test. Browser wallet writes not yet tested.",
-  "notes": "Current completed project is repairDeployment.project; demo/activeDemo fields preserve earlier attempts on previousDeployment. Complete synthetic two-account workflow verified, no transfers. Existing VaaS/TaskAcceptance not overwritten. Browser download observer stalled; attachment later reports Debugger unattached. Successful downloaded-file output not claimed. Pages disabled, Portal not filled/submitted. Async question requests permission for public Pages and Portal to CAPTCHA; no response yet."
+  "notes": "Current completed project is repairDeployment.project; demo/activeDemo fields preserve earlier attempts on previousDeployment. Complete synthetic two-account workflow verified, no transfers. Browser connection restored after user confirmed public publication; main/docs Pages enabled and live app verified. Portal form prepared to CAPTCHA, not submitted. Optional logo/video not supplied. Browser exported download remains unverified; no new deployment or transaction was needed."
 }
