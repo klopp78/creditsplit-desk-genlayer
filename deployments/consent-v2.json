@@ -1,0 +1,16 @@
+{
+  "contract":"0x1CBE5D9ACB7729d8773C8cC677D97b109C08227e",
+  "network":"studionet",
+  "chainId":61999,
+  "sourceCommit":"457be3b37616c46cc88834363c6ede45a4953137",
+  "sourceMatches":true,
+  "sourceMatchRule":"Full Explorer and commit-pinned GitHub source equal after CRLF and terminal whitespace normalization; Explorer source 22447 characters",
+  "deploymentTransaction":"0x88951287d8fe6fc77371f9cdc2708fa39e5597719fb65282e9925d2a4ddc7c7c",
+  "deploymentStatus":"FINALIZED",
+  "versionReadback":"creditsplit.v2",
+  "ci":"https://github.com/klopp78/creditsplit-desk-genlayer/actions/runs/46811428459",
+  "ciStatus":"Success: 48 Direct Mode and 35 JS tests",
+  "projectId":"csp_ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
+  "demoStatus":"In progress; not yet verified as finalized",
+  "transactions":[]
+}
