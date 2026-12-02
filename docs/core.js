@@ -1,4 +1,5 @@
-export const VERSION = 'creditsplit.v1';
+export const VERSION = 'creditsplit.v2';
+export const LEGACY_VERSION = 'creditsplit.v1';
 export function canonical(value) {
   const sort = x => Array.isArray(x) ? x.map(sort) : x && typeof x === 'object'
     ? Object.fromEntries(Object.keys(x).sort().map(k => [k, sort(x[k])])) : x;
@@ -39,9 +40,42 @@ export function decodeReturn(tx, decode) {
   return value;
 }
 export async function verifyProject(project) {
-  if (!project || project.config?.schema !== VERSION || project.config_hash !== await sha(canonical(project.config)) ||
+  if (!project || ![VERSION, LEGACY_VERSION].includes(project.config?.schema) || project.config_hash !== await sha(canonical(project.config)) ||
       project.id !== 'csp_' + project.config_hash) throw Error('Project commitment mismatch.');
+  if (project.config.schema === VERSION) {
+    if (project.config.chain_id !== 61999 || project.config.approval_rule !== 'all_named_contributors' ||
+        project.config.approval_seconds !== 86400 || !Array.isArray(project.approval_events) ||
+        !Array.isArray(project.final_approval_ids)) throw Error('Invalid contributor consent policy.');
+    address(project.config.contract);
+    const counts = new Map();
+    for (const [sequence, event] of project.approval_events.entries()) {
+      const { id, ...body } = event;
+      if (id !== 'csa_' + await sha(canonical(body)) || event.sequence !== sequence ||
+          event.domain !== VERSION + '/contributor-consent' || event.project_id !== project.id ||
+          event.config_hash !== project.config_hash || event.chain_id !== project.config.chain_id ||
+          event.contract !== project.config.contract || !project.config.roster.includes(event.author) ||
+          !project.round_ids.includes(event.round_id) || typeof event.approved !== 'boolean') throw Error('Consent event binding mismatch.');
+      const key = event.round_id + event.author, previous = counts.get(key) || {count: 0, approved: false};
+      if (previous.count >= 4 || previous.approved === event.approved) throw Error('Invalid consent event sequence.');
+      counts.set(key, {count: previous.count + 1, approved: event.approved});
+    }
+  }
   return project;
+}
+export function currentApprovals(project) {
+  const latest = new Map();
+  for (const e of project.approval_events || []) if (e.round_id === project.round_id) latest.set(e.author, e);
+  return project.config.roster.map(author => ({author, ...latest.get(author)}));
+}
+export async function finalHash(project, round) {
+  if (project.config.schema === LEGACY_VERSION) return sha(canonical({project_id: project.id,
+    round_id: project.round_id, allocation: round.assessment.allocation}));
+  const approvals = currentApprovals(project);
+  if (approvals.some(e => e.approved !== true) || canonical(project.final_approval_ids) !== canonical(approvals.map(e => e.id)))
+    throw Error('Final decision lacks current contributor consents.');
+  return sha(canonical({domain: VERSION + '/final', chain_id: project.config.chain_id,
+    contract: project.config.contract, project_id: project.id, config_hash: project.config_hash,
+    round_id: project.round_id, approval_ids: project.final_approval_ids, allocation: round.assessment.allocation}));
 }
 export async function verifyRound(receipt, id) {
   const { id: stored, ...body } = receipt;
@@ -66,7 +100,8 @@ export class CreditAdapter {
     this.reader = deps.createClient({ chain: deps.chain });
   }
   async identity() {
-    if (await this.read('get_version') !== VERSION) throw Error('This is not the expected CreditSplit contract version.');
+    this.version = await this.read('get_version');
+    if (![VERSION, LEGACY_VERSION].includes(this.version)) throw Error('This is not the expected CreditSplit contract version.');
   }
   async connect() {
     if (!this.provider) throw Error('No browser wallet detected.');
@@ -84,7 +119,16 @@ export class CreditAdapter {
   async read(functionName, args = []) {
     return this.reader.readContract({ address: this.contract, functionName, args, transactionHashVariant: this.deps.finalVariant });
   }
-  async project(id) { return verifyProject(JSON.parse(await this.read('get_project', [id]))); }
+  async project(id) {
+    const p = await verifyProject(JSON.parse(await this.read('get_project', [id])));
+    if (p.config.schema === VERSION && address(p.config.contract) !== address(this.contract)) throw Error('Project belongs to another contract.');
+    if (p.state === 'finalized') {
+      const r = await this.round(p.round_id);
+      if (r.project_id !== p.id || canonical(r.bundle.config) !== canonical(p.config) ||
+          p.final_hash !== await finalHash(p, r)) throw Error('Finalized decision binding mismatch.');
+    }
+    return p;
+  }
   async round(id) { return verifyRound(JSON.parse(await this.read('get_round', [id])), id); }
   async write(functionName, args, onSubmitted) {
     if (!this.writer) throw Error('Connect wallet first.');
@@ -123,9 +167,13 @@ export class CreditAdapter {
       } else if (fn === 'challenge_allocation') {
         const challenge = project.challenges.find(v => v.id === result);
         if (!challenge || challenge.author !== address(pending.account) || challenge.target !== address(args[1]) || challenge.reason !== args[2].trim() || challenge.url !== new URL(args[3]).href || challenge.sha256 !== args[4]) throw Error('Challenge readback mismatch.');
+      } else if (fn === 'set_approval') {
+        const event = project.approval_events?.find(e => e.id === result);
+        if (!event || event.author !== address(pending.account) || event.round_id !== args[1] ||
+            event.approved !== args[2] || project.round_id !== args[1]) throw Error('Consent readback mismatch.');
       } else if (fn === 'finalize_project') {
         round = await this.round(project.round_id);
-        const expected = await sha(canonical({ project_id: pid, round_id: project.round_id, allocation: round.assessment.allocation }));
+        const expected = await finalHash(project, round);
         if (project.state !== 'finalized' || result !== expected || project.final_hash !== expected) throw Error('Finalization readback mismatch.');
       } else if (fn === 'recover_project') {
         if (result !== pid || project.state !== 'closed') throw Error('Recovery readback mismatch.');

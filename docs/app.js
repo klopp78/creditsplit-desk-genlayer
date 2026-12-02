@@ -1,4 +1,4 @@
-import { sha, address } from './core.js';
+import { sha, address, currentApprovals, VERSION, LEGACY_VERSION } from './core.js';
 const $ = id => document.getElementById(id);
 $('source').href = './credit_split.py';
 let adapter, current, selectedAddress = '', generation = 0, busy = false, offset = 0;
@@ -25,6 +25,9 @@ async function useContract() {
   const { makeAdapter } = await import('./adapter.js');
   adapter = makeAdapter(next, window.ethereum);
   await adapter.identity();
+  $('source').href = adapter.version === LEGACY_VERSION
+    ? 'https://github.com/klopp78/creditsplit-desk-genlayer/blob/c4a6bd995010f102488253277c03a5ee630e95ff/contracts/credit_split.py'
+    : './credit_split.py';
   localStorage.setItem('creditsplit.contract', next);
   message('Contract version verified. Read-only registry ready.');
   await registry();
@@ -73,11 +76,14 @@ async function loadProject(id) {
   $('project-title').textContent = project.config.title; $('state').textContent = project.state;
   $('objective').textContent = project.config.objective; $('facts').replaceChildren();
   fact('Project ID', project.id); fact('Owner', project.config.owner);
+  fact('Contract version', project.config.schema);
   fact('Submission deadline', new Date(project.config.submission_deadline * 1000).toLocaleString());
   fact('Challenge deadline', project.challenge_deadline ? new Date(project.challenge_deadline * 1000).toLocaleString() : 'Not started');
   fact('Recovery deadline', new Date(project.resolution_deadline * 1000).toLocaleString());
   fact('Criteria · 40 / 40 / 20%', project.config.rubric.join(' · '));
   fact('Final decision hash', project.final_hash || 'Not finalized');
+  if (project.config.schema === VERSION) fact('Confirmation deadline', project.approval_deadline ? new Date(project.approval_deadline * 1000).toLocaleString() : 'Not started');
+  renderConsents(project);
   $('record').textContent = JSON.stringify(project, null, 2);
   $('contributions').replaceChildren();
   for (const wallet of project.config.roster) {
@@ -98,6 +104,26 @@ async function loadProject(id) {
   $('challenge-form').hidden = !['proposed', 'disputed'].includes(project.state);
   message(`Loaded ${project.id}. State: ${project.state}.`);
 }
+function renderConsents(project) {
+  const modern = project.config.schema === VERSION;
+  $('consent-section').hidden = !modern;
+  if (!modern) return;
+  const rows = currentApprovals(project), approved = rows.filter(r => r.approved === true).length;
+  $('consent-count').textContent = `${approved} / ${rows.length}`;
+  $('consent-round').textContent = project.round_id || 'No current round';
+  $('consents').replaceChildren();
+  for (const row of rows) {
+    const div = document.createElement('div'); div.className = 'item';
+    const wallet = document.createElement('strong'), state = document.createElement('p');
+    wallet.textContent = row.author; state.textContent = row.approved === true ? 'Confirmed' : row.id ? 'Withdrawn' : 'Awaiting confirmation';
+    div.append(wallet, state); $('consents').append(div);
+  }
+  $('consent-history').textContent = JSON.stringify(project.approval_events, null, 2);
+  const mine = rows.find(r => r.author === adapter?.account);
+  const open = project.state === 'proposed' && Date.now() < project.approval_deadline * 1000;
+  $('approve').hidden = !open || !mine || mine.approved === true;
+  $('withdraw-approval').hidden = !open || !mine || mine.approved !== true;
+}
 async function send(fn, args) {
   if (pending()) throw Error('A transaction is pending. Check its result before another write.');
   const client = assertAdapter(), token = generation;
@@ -112,7 +138,7 @@ async function send(fn, args) {
 }
 $('apply').onclick = () => run(useContract);
 $('contract').addEventListener('input', () => { generation++; adapter = undefined; selectedAddress = ''; current = undefined; $('connect').textContent = 'Connect wallet'; $('project-section').hidden = true; message('Contract selection changed. Apply and reconnect.'); });
-$('connect').onclick = () => run(async () => { if (!adapter) await useContract(); const account = await adapter.connect(); $('connect').textContent = account.slice(0, 6) + '…' + account.slice(-4); message('Wallet connected on Studionet.'); });
+$('connect').onclick = () => run(async () => { if (!adapter) await useContract(); const account = await adapter.connect(); $('connect').textContent = account.slice(0, 6) + '…' + account.slice(-4); if (current) renderConsents(current); message('Wallet connected on Studionet.'); });
 $('refresh').onclick = () => run(registry);
 $('previous').onclick = () => run(async () => { offset = Math.max(0, offset - 10); await registry(); });
 $('next').onclick = () => run(async () => { offset += 10; await registry(); });
@@ -125,6 +151,7 @@ $('create-form').onsubmit = e => { e.preventDefault(); run(async () => {
 $('contribution-form').onsubmit = e => { e.preventDefault(); run(() => send('submit_contribution', [current.id, e.target.elements.claim.value, e.target.elements.url.value, e.target.elements.pin.value])); };
 $('challenge-form').onsubmit = e => { e.preventDefault(); const f = e.target.elements; run(() => send('challenge_allocation', [current.id, f.target.value, f.reason.value, f.url.value, f.pin.value])); };
 for (const [id, method] of [['assess', 'assess_project'], ['finalize', 'finalize_project'], ['recover', 'recover_project']]) $(id).onclick = () => run(() => send(method, [current.id]));
+for (const [id, approved] of [['approve', true], ['withdraw-approval', false]]) $(id).onclick = () => run(() => send('set_approval', [current.id, current.round_id, approved]));
 $('resume').onclick = () => run(async () => {
   const p = pending(); if (!p) throw Error('No pending transaction.');
   if (!adapter) await useContract();

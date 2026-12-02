@@ -8,7 +8,7 @@ import datetime
 import hashlib
 import json
 
-VERSION = "creditsplit.v1"
+VERSION = "creditsplit.v2"
 MAX_BYTES = 12000
 
 
@@ -249,14 +249,20 @@ class CreditSplit(gl.contract.Contract):
         rubric = [clean(v, 240) for v in rubric]
         if not now + 120 <= int(submission_deadline) <= now + 604800 or not 120 <= int(challenge_seconds) <= 86400:
             raise Exception("invalid_deadlines")
-        config = {"schema": VERSION, "owner": str(gl.message.sender_address).lower(), "title": clean(title, 100),
+        chain_id = int(gl.message.chain_id)
+        if chain_id <= 0:
+            raise Exception("network_identity_unavailable")
+        config = {"schema": VERSION, "chain_id": chain_id, "contract": address(str(gl.message.contract_address)),
+                  "approval_rule": "all_named_contributors", "approval_seconds": 86400,
+                  "owner": str(gl.message.sender_address).lower(), "title": clean(title, 100),
                   "objective": clean(objective, 1200), "roster": roster, "rubric": rubric, "weights": [2, 2, 1],
                   "submission_deadline": int(submission_deadline), "challenge_seconds": int(challenge_seconds),
                   "created_at": now, "sequence": int(self.sequence)}
         pid = "csp_" + sha(canonical(config))
         record = {"id": pid, "config": config, "config_hash": sha(canonical(config)), "state": "collecting",
                   "contributions": [], "challenges": [], "round_ids": [], "round_id": "", "challenge_deadline": 0,
-                  "resolution_deadline": int(submission_deadline) + 172800, "final_hash": ""}
+                  "resolution_deadline": int(submission_deadline) + 172800, "final_hash": "",
+                  "approval_deadline": 0, "approval_events": [], "final_approval_ids": []}
         self.projects[pid] = canonical(record)
         self.project_ids.append(pid)
         self.sequence = u64(int(self.sequence) + 1)
@@ -315,7 +321,8 @@ class CreditSplit(gl.contract.Contract):
         if assessment["verdict"] == "scored":
             record["state"] = "proposed"
             record["challenge_deadline"] = now + record["config"]["challenge_seconds"]
-            record["resolution_deadline"] = record["challenge_deadline"] + 172800
+            record["approval_deadline"] = record["challenge_deadline"] + record["config"]["approval_seconds"]
+            record["resolution_deadline"] = record["approval_deadline"]
         else:
             record["state"] = "inconclusive"
         self.projects[project_id] = canonical(record)
@@ -343,13 +350,52 @@ class CreditSplit(gl.contract.Contract):
         return item["id"]
 
     @gl.public.write
+    def set_approval(self, project_id: str, round_id: str, approved: bool) -> str:
+        record = self.load(project_id)
+        author = address(str(gl.message.sender_address))
+        if author not in record["config"]["roster"]:
+            raise Exception("named_contributor_only")
+        now = clock()
+        if record["state"] != "proposed" or now >= record["approval_deadline"]:
+            raise Exception("approval_not_open")
+        if round_id != record["round_id"]:
+            raise Exception("current_round_required")
+        if type(approved) is not bool:
+            raise Exception("boolean_approval_required")
+        previous = [e for e in record["approval_events"] if e["round_id"] == round_id and e["author"] == author]
+        if len(previous) >= 4:
+            raise Exception("approval_change_limit")
+        if (previous[-1]["approved"] if previous else False) == approved:
+            raise Exception("approval_already_in_state")
+        event = {"domain": VERSION + "/contributor-consent", "chain_id": record["config"]["chain_id"],
+                 "contract": record["config"]["contract"], "project_id": project_id,
+                 "config_hash": record["config_hash"], "round_id": round_id, "author": author,
+                 "approved": approved, "at": now, "sequence": len(record["approval_events"])}
+        event["id"] = "csa_" + sha(canonical(event))
+        record["approval_events"].append(event)
+        self.projects[project_id] = canonical(record)
+        return event["id"]
+
+    @gl.public.write
     def finalize_project(self, project_id: str) -> str:
         record = self.load(project_id)
-        if record["state"] != "proposed" or clock() < record["challenge_deadline"]:
+        now = clock()
+        if record["state"] != "proposed" or now < record["challenge_deadline"]:
             raise Exception("unresolved_or_challenge_window_open")
+        if now >= record["approval_deadline"]:
+            raise Exception("approval_expired_use_recover")
+        active = {}
+        for event in record["approval_events"]:
+            if event["round_id"] == record["round_id"]:
+                active[event["author"]] = event
+        if any(a not in active or active[a]["approved"] is not True for a in record["config"]["roster"]):
+            raise Exception("all_contributor_approvals_required")
+        record["final_approval_ids"] = [active[a]["id"] for a in record["config"]["roster"]]
         receipt = json.loads(self.rounds[record["round_id"]])
-        record["final_hash"] = sha(canonical({"project_id": project_id, "round_id": record["round_id"],
-                                              "allocation": receipt["assessment"]["allocation"]}))
+        record["final_hash"] = sha(canonical({"domain": VERSION + "/final", "chain_id": record["config"]["chain_id"],
+            "contract": record["config"]["contract"], "project_id": project_id, "config_hash": record["config_hash"],
+            "round_id": record["round_id"], "approval_ids": record["final_approval_ids"],
+            "allocation": receipt["assessment"]["allocation"]}))
         record["state"] = "finalized"
         self.projects[project_id] = canonical(record)
         return record["final_hash"]
@@ -359,8 +405,8 @@ class CreditSplit(gl.contract.Contract):
         record = self.load(project_id)
         if record["state"] in ("finalized", "closed") or (clock() < record["resolution_deadline"] and len(record["round_ids"]) < 3):
             raise Exception("recovery_not_available")
-        if record["state"] == "proposed":
-            raise Exception("valid_proposal_finalize_instead")
+        if record["state"] == "proposed" and clock() < record["approval_deadline"]:
+            raise Exception("approval_window_still_open")
         record["state"] = "closed"
         self.projects[project_id] = canonical(record)
         return project_id

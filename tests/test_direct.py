@@ -77,6 +77,19 @@ def scored(vm, c):
     return pid, rid, json.loads(c.get_round(rid))
 
 
+def approve_all(vm, c, pid):
+    from genlayer import Address
+    record = json.loads(c.get_project(pid))
+    return [c.set_approval(pid, record["round_id"], True) if author == A else
+            approve_as(vm, c, pid, record["round_id"], author, True) for author in record["config"]["roster"]]
+
+
+def approve_as(vm, c, pid, rid, author, approved):
+    from genlayer import Address
+    with vm.prank(Address(author)):
+        return c.set_approval(pid, rid, approved)
+
+
 def test_complete_lifecycle_and_exact_commitments(env):
     vm, c = env
     pid, rid, r = scored(vm, c)
@@ -87,6 +100,7 @@ def test_complete_lifecycle_and_exact_commitments(env):
     with pytest.raises(Exception, match="window_open"):
         c.finalize_project(pid)
     set_time(vm, BASE + 240)
+    approve_all(vm, c, pid)
     final = c.finalize_project(pid)
     assert len(final) == 64
     assert json.loads(c.get_project(pid))["state"] == "finalized"
@@ -140,6 +154,7 @@ def test_challenge_resolution_uses_consensus_preserves_old_round(env):
     assert json.loads(c.get_round(first)) == original
     assert json.loads(c.get_round(second))["assessment"]["allocation"][1]["basis_points"] == 6667
     set_time(vm, BASE + 240)
+    approve_all(vm, c, pid)
     c.finalize_project(pid)
 
 

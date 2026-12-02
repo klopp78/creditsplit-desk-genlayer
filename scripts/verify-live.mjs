@@ -8,8 +8,7 @@ import { getAddress } from 'viem';
 import { CreditAdapter, assertFinal, decodeReturn, canonical, sha } from '../docs/core.js';
 
 const proof = JSON.parse(await readFile(new URL('../deployments/live-workflow.json', import.meta.url), 'utf8'));
-const deployment = JSON.parse(await readFile(new URL('../docs/deployment.json', import.meta.url), 'utf8'));
-assert.equal(proof.contract, deployment.contract);
+// Keep the accepted v1 proof reproducible even when the site's default deployment advances.
 assert.equal(proof.network, 'studionet');
 const adapter = new CreditAdapter(proof.contract, null, {
   createClient, chain: studionet, toChecksumAddress: getAddress,
