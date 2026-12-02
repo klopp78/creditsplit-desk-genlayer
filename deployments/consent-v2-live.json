@@ -1,0 +1,489 @@
+{
+  "network": "studionet",
+  "chainId": 61999,
+  "contract": "0x1CBE5D9ACB7729d8773C8cC677D97b109C08227e",
+  "syntheticDemo": true,
+  "checkedAt": "2026-12-02T05:06:32.258Z",
+  "transactions": [
+    {
+      "method": "create_project",
+      "hash": "0xd2de5457493f6a2488b9f881d20446c91bd4c21588cf7e5fb7a7ba2c689313b4",
+      "sender": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+      "result": "csp_ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    },
+    {
+      "method": "submit_contribution",
+      "hash": "0xa609654b9f8a47ef30d1979b8038a1a61cf65a46503dabe21680d3d7f956cc7a",
+      "sender": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+      "result": "csc_2cc15701024e5b5f94d5365f94c46fe58b1874dcfbefb20075d576ccaed16e88",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    },
+    {
+      "method": "submit_contribution",
+      "hash": "0x2a19f767ae438e99c75e4291ec1b44a52efb3644ab65aba2906b4e3917c4b863",
+      "sender": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+      "result": "csc_826016a993ff7534c942721ad3bc6ce178f3262f19b63d3789a59088f90478c3",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    },
+    {
+      "method": "assess_project",
+      "hash": "0x309f0f5891419e74622f6ebc295e2e1d3457f6990c137271d36c16661032de0a",
+      "sender": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+      "result": "csr_12e738bdc0826e9795dab59ff40dbfda6f419afb27309ee488e5c7d821b99728",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    },
+    {
+      "method": "set_approval",
+      "hash": "0xc7cb1003b85c518499fcbf4eb2df2cc4ea6043a6c3d1fff483286549be9457fe",
+      "sender": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+      "result": "csa_3ca60c03b8dcec114940834f948706369035d67daa447bd02949e1788acecfd6",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    },
+    {
+      "method": "challenge_allocation",
+      "hash": "0x0f2abd2628a1d703338c421b4eff52792006b70b4194e2762f0dc0337a9efbd2",
+      "sender": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+      "result": "csq_9743c9320e32b35524069a782d371f72868e3977f1a44b80e813f29f1ca8d924",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    },
+    {
+      "method": "assess_project",
+      "hash": "0xe6cffd01ad3e075404f2339a106dd75acda5e078cb22a7acc0be500696cd18e5",
+      "sender": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+      "result": "csr_15587fabdd1d25d0bfa1a7b50abc9bc997438d8fac6f460eb4f2e5db44626e6f",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    },
+    {
+      "method": "set_approval",
+      "hash": "0xaf7eb69d811ff23c884e59f0488d69cc21a09526762345df86648c3db5b66777",
+      "sender": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+      "result": "csa_59a3820e2fb09ffa68f78976ecb00f4dedcdb8dbd567bf390bb116346a01c574",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    },
+    {
+      "method": "set_approval",
+      "hash": "0xd90c087ae8fdb6f896173dcfd4f8c85c5dd2158299b3c2366927ccbc22ace86a",
+      "sender": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+      "result": "csa_44ca2e2732a02c7bf2b79987999a851ba6f58edb0f0055656286e8a4822b8dd9",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    },
+    {
+      "method": "set_approval",
+      "hash": "0x6d0e482c7ab78c982d0d403f44d688eb7ab088f785b8a23a9d1ba978c9d651a2",
+      "sender": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+      "result": "csa_b9a548ed9f8d222e98e13dd54cf667a651a581208af16477e9da69f8c0f177a2",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    },
+    {
+      "method": "set_approval",
+      "hash": "0xef7e6eb3c41ec19e7df23afb2ed75a0e2a9397fd107fccb355c7408e875a3707",
+      "sender": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+      "result": "csa_361795c851123baa105a153b9777d46b2ccb277b0f4cf56716b6f367db518293",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    },
+    {
+      "method": "finalize_project",
+      "hash": "0xc1ff995d7d9e3c07e3dbcc917e06155942a3a1a347d5042b18999e37d2813ac3",
+      "sender": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+      "result": "67973d96764fe5e4058b1c4c12a40fe03469be2b500392b96db2fb4b1529a679",
+      "status": "FINALIZED",
+      "outcome": "accepted"
+    }
+  ],
+  "project": {
+    "approval_deadline": 1796274225,
+    "approval_events": [
+      {
+        "approved": true,
+        "at": 1796187062,
+        "author": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+        "chain_id": 61999,
+        "config_hash": "ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
+        "contract": "0x1cbe5d9acb7729d8773c8cc677d97b109c08227e",
+        "domain": "creditsplit.v2/contributor-consent",
+        "id": "csa_3ca60c03b8dcec114940834f948706369035d67daa447bd02949e1788acecfd6",
+        "project_id": "csp_ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
+        "round_id": "csr_12e738bdc0826e9795dab59ff40dbfda6f419afb27309ee488e5c7d821b99728",
+        "sequence": 0
+      },
+      {
+        "approved": true,
+        "at": 1796187308,
+        "author": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+        "chain_id": 61999,
+        "config_hash": "ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
+        "contract": "0x1cbe5d9acb7729d8773c8cc677d97b109c08227e",
+        "domain": "creditsplit.v2/contributor-consent",
+        "id": "csa_59a3820e2fb09ffa68f78976ecb00f4dedcdb8dbd567bf390bb116346a01c574",
+        "project_id": "csp_ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
+        "round_id": "csr_15587fabdd1d25d0bfa1a7b50abc9bc997438d8fac6f460eb4f2e5db44626e6f",
+        "sequence": 1
+      },
+      {
+        "approved": false,
+        "at": 1796187375,
+        "author": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+        "chain_id": 61999,
+        "config_hash": "ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
+        "contract": "0x1cbe5d9acb7729d8773c8cc677d97b109c08227e",
+        "domain": "creditsplit.v2/contributor-consent",
+        "id": "csa_44ca2e2732a02c7bf2b79987999a851ba6f58edb0f0055656286e8a4822b8dd9",
+        "project_id": "csp_ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
+        "round_id": "csr_15587fabdd1d25d0bfa1a7b50abc9bc997438d8fac6f460eb4f2e5db44626e6f",
+        "sequence": 2
+      },
+      {
+        "approved": true,
+        "at": 1796187431,
+        "author": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+        "chain_id": 61999,
+        "config_hash": "ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
+        "contract": "0x1cbe5d9acb7729d8773c8cc677d97b109c08227e",
+        "domain": "creditsplit.v2/contributor-consent",
+        "id": "csa_b9a548ed9f8d222e98e13dd54cf667a651a581208af16477e9da69f8c0f177a2",
+        "project_id": "csp_ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
+        "round_id": "csr_15587fabdd1d25d0bfa1a7b50abc9bc997438d8fac6f460eb4f2e5db44626e6f",
+        "sequence": 3
+      },
+      {
+        "approved": true,
+        "at": 1796187479,
+        "author": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+        "chain_id": 61999,
+        "config_hash": "ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
+        "contract": "0x1cbe5d9acb7729d8773c8cc677d97b109c08227e",
+        "domain": "creditsplit.v2/contributor-consent",
+        "id": "csa_361795c851123baa105a153b9777d46b2ccb277b0f4cf56716b6f367db518293",
+        "project_id": "csp_ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
+        "round_id": "csr_15587fabdd1d25d0bfa1a7b50abc9bc997438d8fac6f460eb4f2e5db44626e6f",
+        "sequence": 4
+      }
+    ],
+    "challenge_deadline": 1796187825,
+    "challenges": [
+      {
+        "against_round": "csr_12e738bdc0826e9795dab59ff40dbfda6f419afb27309ee488e5c7d821b99728",
+        "author": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+        "id": "csq_9743c9320e32b35524069a782d371f72868e3977f1a44b80e813f29f1ca8d924",
+        "reason": "Synthetic challenge: contribution B is a prose implementation note, not independently executed integration coverage. Reassess credit only against the declared documentation criteria, applying the same limitation to contribution A.",
+        "sha256": "2544cb4b26149795b4b4afb29d7d7917e209f560f12332e7b92e68d02e2a5713",
+        "target": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+        "url": "https://raw.githubusercontent.com/klopp78/creditsplit-desk-genlayer/b18f6a73a1e2212334cf1e4df7957304b3a700de/examples/counterevidence.txt"
+      }
+    ],
+    "config": {
+      "approval_rule": "all_named_contributors",
+      "approval_seconds": 86400,
+      "chain_id": 61999,
+      "challenge_seconds": 600,
+      "contract": "0x1cbe5d9acb7729d8773c8cc677d97b109c08227e",
+      "created_at": 1796186555,
+      "objective": "Allocate advisory credit for synthetic documentation artifacts describing fee-aware writes and finalized state readback. Both named test wallets are controlled by one operator. After assessment, demonstrate contributor confirmation and withdrawal, a challenge, fresh confirmation for the new round and unanimous finalization. Not payment, verified authorship or adoption.",
+      "owner": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+      "roster": [
+        "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+        "0xe22d4dc6865bd451411479d3a146eafbd87d156b"
+      ],
+      "rubric": [
+        "Clear and technically useful description of its declared part of the SDK workflow",
+        "Accurate boundaries: distinguishes documentation from actual executed tests",
+        "Distinct value compared with the other submitted documentation artifact"
+      ],
+      "schema": "creditsplit.v2",
+      "sequence": 0,
+      "submission_deadline": 1796186910,
+      "title": "CreditSplit v2 - revision-bound contributor consent",
+      "weights": [
+        2,
+        2,
+        1
+      ]
+    },
+    "config_hash": "ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
+    "contributions": [
+      {
+        "author": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+        "claim": "Synthetic test contribution B: documented finalized successful execution, transaction identity checks and exact-record readback. Not an independently executed test report.",
+        "id": "csc_826016a993ff7534c942721ad3bc6ce178f3262f19b63d3789a59088f90478c3",
+        "sha256": "eaa615ed038be04f17e963a05bc5dbedef7ca1ae1a33fdfa3ef34045f5b0f981",
+        "url": "https://raw.githubusercontent.com/klopp78/creditsplit-desk-genlayer/b18f6a73a1e2212334cf1e4df7957304b3a700de/examples/contributor-b.txt"
+      },
+      {
+        "author": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+        "claim": "Synthetic test contribution A: documented fee estimation, fee-bearing submission and pending transaction recovery. Documentation only, not actual user adoption.",
+        "id": "csc_2cc15701024e5b5f94d5365f94c46fe58b1874dcfbefb20075d576ccaed16e88",
+        "sha256": "2ad79395b1c1f085adddcf29118118850e16efafd94ebc407b50a49303a6da35",
+        "url": "https://raw.githubusercontent.com/klopp78/creditsplit-desk-genlayer/b18f6a73a1e2212334cf1e4df7957304b3a700de/examples/contributor-a.txt"
+      }
+    ],
+    "final_approval_ids": [
+      "csa_b9a548ed9f8d222e98e13dd54cf667a651a581208af16477e9da69f8c0f177a2",
+      "csa_361795c851123baa105a153b9777d46b2ccb277b0f4cf56716b6f367db518293"
+    ],
+    "final_hash": "67973d96764fe5e4058b1c4c12a40fe03469be2b500392b96db2fb4b1529a679",
+    "id": "csp_ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
+    "resolution_deadline": 1796274225,
+    "round_id": "csr_15587fabdd1d25d0bfa1a7b50abc9bc997438d8fac6f460eb4f2e5db44626e6f",
+    "round_ids": [
+      "csr_12e738bdc0826e9795dab59ff40dbfda6f419afb27309ee488e5c7d821b99728",
+      "csr_15587fabdd1d25d0bfa1a7b50abc9bc997438d8fac6f460eb4f2e5db44626e6f"
+    ],
+    "state": "finalized"
+  },
+  "rounds": [
+    {
+      "assessed_at": 1796186953,
+      "assessment": {
+        "allocation": [
+          {
+            "address": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+            "basis_points": 5000,
+            "points": 19
+          },
+          {
+            "address": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+            "basis_points": 5000,
+            "points": 19
+          }
+        ],
+        "bundle_hash": "c53fd4468b868dab539c8e7097bff837166570fa838a55c3b7698ac417853b3a",
+        "findings": [
+          {
+            "address": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+            "quotes": [
+              "Require FINALIZED consensus status and successful contract execution. Verify transaction sender and destination.",
+              "It is documentation, not an independently executed test report.",
+              "This artifact contributes the verification portion of the shared SDK guide."
+            ],
+            "scores": [
+              4,
+              4,
+              3
+            ]
+          },
+          {
+            "address": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+            "quotes": [
+              "Estimate fees before signing the write. Include distribution and feeValue from that estimate in writeContract.",
+              "It is documentation, not proof that a transaction has executed.",
+              "This artifact contributes the transaction-submission portion of the shared SDK guide."
+            ],
+            "scores": [
+              4,
+              4,
+              3
+            ]
+          }
+        ],
+        "reason": "rubric_supported",
+        "snapshots": {
+          "csc_2cc15701024e5b5f94d5365f94c46fe58b1874dcfbefb20075d576ccaed16e88": {
+            "body": "Synthetic contribution A: fee-aware transaction implementation note.\nEstimate fees before signing the write. Include distribution and feeValue from that estimate in writeContract. Preserve the resulting transaction hash before waiting for finality. Do not repeat a write when polling fails; inspect the original hash instead.\nThis artifact contributes the transaction-submission portion of the shared SDK guide. It is documentation, not proof that a transaction has executed.\n",
+            "sha256": "2ad79395b1c1f085adddcf29118118850e16efafd94ebc407b50a49303a6da35",
+            "state": "verified",
+            "status": 200
+          },
+          "csc_826016a993ff7534c942721ad3bc6ce178f3262f19b63d3789a59088f90478c3": {
+            "body": "Synthetic contribution B: finality and readback implementation note.\nRequire FINALIZED consensus status and successful contract execution. Verify transaction sender and destination. Decode the specific returned project identifier, then read that record instead of a global latest identifier. Show a failure rather than a completed result when readback does not match the request.\nThis artifact contributes the verification portion of the shared SDK guide. It is documentation, not an independently executed test report.\n",
+            "sha256": "eaa615ed038be04f17e963a05bc5dbedef7ca1ae1a33fdfa3ef34045f5b0f981",
+            "state": "verified",
+            "status": 200
+          }
+        },
+        "verdict": "scored"
+      },
+      "bundle": {
+        "challenges": [],
+        "config": {
+          "approval_rule": "all_named_contributors",
+          "approval_seconds": 86400,
+          "chain_id": 61999,
+          "challenge_seconds": 600,
+          "contract": "0x1cbe5d9acb7729d8773c8cc677d97b109c08227e",
+          "created_at": 1796186555,
+          "objective": "Allocate advisory credit for synthetic documentation artifacts describing fee-aware writes and finalized state readback. Both named test wallets are controlled by one operator. After assessment, demonstrate contributor confirmation and withdrawal, a challenge, fresh confirmation for the new round and unanimous finalization. Not payment, verified authorship or adoption.",
+          "owner": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+          "roster": [
+            "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+            "0xe22d4dc6865bd451411479d3a146eafbd87d156b"
+          ],
+          "rubric": [
+            "Clear and technically useful description of its declared part of the SDK workflow",
+            "Accurate boundaries: distinguishes documentation from actual executed tests",
+            "Distinct value compared with the other submitted documentation artifact"
+          ],
+          "schema": "creditsplit.v2",
+          "sequence": 0,
+          "submission_deadline": 1796186910,
+          "title": "CreditSplit v2 - revision-bound contributor consent",
+          "weights": [
+            2,
+            2,
+            1
+          ]
+        },
+        "contributions": [
+          {
+            "author": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+            "claim": "Synthetic test contribution B: documented finalized successful execution, transaction identity checks and exact-record readback. Not an independently executed test report.",
+            "id": "csc_826016a993ff7534c942721ad3bc6ce178f3262f19b63d3789a59088f90478c3",
+            "sha256": "eaa615ed038be04f17e963a05bc5dbedef7ca1ae1a33fdfa3ef34045f5b0f981",
+            "url": "https://raw.githubusercontent.com/klopp78/creditsplit-desk-genlayer/b18f6a73a1e2212334cf1e4df7957304b3a700de/examples/contributor-b.txt"
+          },
+          {
+            "author": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+            "claim": "Synthetic test contribution A: documented fee estimation, fee-bearing submission and pending transaction recovery. Documentation only, not actual user adoption.",
+            "id": "csc_2cc15701024e5b5f94d5365f94c46fe58b1874dcfbefb20075d576ccaed16e88",
+            "sha256": "2ad79395b1c1f085adddcf29118118850e16efafd94ebc407b50a49303a6da35",
+            "url": "https://raw.githubusercontent.com/klopp78/creditsplit-desk-genlayer/b18f6a73a1e2212334cf1e4df7957304b3a700de/examples/contributor-a.txt"
+          }
+        ],
+        "project_id": "csp_ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
+        "round_number": 1
+      },
+      "id": "csr_12e738bdc0826e9795dab59ff40dbfda6f419afb27309ee488e5c7d821b99728",
+      "project_id": "csp_ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1"
+    },
+    {
+      "assessed_at": 1796187225,
+      "assessment": {
+        "allocation": [
+          {
+            "address": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+            "basis_points": 5000,
+            "points": 20
+          },
+          {
+            "address": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+            "basis_points": 5000,
+            "points": 20
+          }
+        ],
+        "bundle_hash": "06d2bc8dd398e097804dc4021a15af50bcd602c19513b88134c1cc9f8c3136a7",
+        "findings": [
+          {
+            "address": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+            "quotes": [
+              "Require FINALIZED consensus status and successful contract execution. Verify transaction sender and destination. Decode the specific returned project identifier, then read that record instead of a global latest identifier.",
+              "This artifact contributes the verification portion of the shared SDK guide. It is documentation, not an independently executed test report.",
+              "This artifact contributes the verification portion of the shared SDK guide."
+            ],
+            "scores": [
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "address": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+            "quotes": [
+              "Estimate fees before signing the write. Include distribution and feeValue from that estimate in writeContract. Preserve the resulting transaction hash before waiting for finality.",
+              "This artifact contributes the transaction-submission portion of the shared SDK guide. It is documentation, not proof that a transaction has executed.",
+              "This artifact contributes the transaction-submission portion of the shared SDK guide."
+            ],
+            "scores": [
+              4,
+              4,
+              4
+            ]
+          }
+        ],
+        "reason": "rubric_supported",
+        "snapshots": {
+          "csc_2cc15701024e5b5f94d5365f94c46fe58b1874dcfbefb20075d576ccaed16e88": {
+            "body": "Synthetic contribution A: fee-aware transaction implementation note.\nEstimate fees before signing the write. Include distribution and feeValue from that estimate in writeContract. Preserve the resulting transaction hash before waiting for finality. Do not repeat a write when polling fails; inspect the original hash instead.\nThis artifact contributes the transaction-submission portion of the shared SDK guide. It is documentation, not proof that a transaction has executed.\n",
+            "sha256": "2ad79395b1c1f085adddcf29118118850e16efafd94ebc407b50a49303a6da35",
+            "state": "verified",
+            "status": 200
+          },
+          "csc_826016a993ff7534c942721ad3bc6ce178f3262f19b63d3789a59088f90478c3": {
+            "body": "Synthetic contribution B: finality and readback implementation note.\nRequire FINALIZED consensus status and successful contract execution. Verify transaction sender and destination. Decode the specific returned project identifier, then read that record instead of a global latest identifier. Show a failure rather than a completed result when readback does not match the request.\nThis artifact contributes the verification portion of the shared SDK guide. It is documentation, not an independently executed test report.\n",
+            "sha256": "eaa615ed038be04f17e963a05bc5dbedef7ca1ae1a33fdfa3ef34045f5b0f981",
+            "state": "verified",
+            "status": 200
+          },
+          "csq_9743c9320e32b35524069a782d371f72868e3977f1a44b80e813f29f1ca8d924": {
+            "body": "Synthetic counterevidence: scope of documentation contributions.\nContribution A describes fee estimation and transaction submission. Contribution B describes consensus finality and exact-record readback. Neither artifact contains an executable integration test. A criterion demanding executed test coverage should not treat either prose description as an independently verified test run.\n",
+            "sha256": "2544cb4b26149795b4b4afb29d7d7917e209f560f12332e7b92e68d02e2a5713",
+            "state": "verified",
+            "status": 200
+          }
+        },
+        "verdict": "scored"
+      },
+      "bundle": {
+        "challenges": [
+          {
+            "against_round": "csr_12e738bdc0826e9795dab59ff40dbfda6f419afb27309ee488e5c7d821b99728",
+            "author": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+            "id": "csq_9743c9320e32b35524069a782d371f72868e3977f1a44b80e813f29f1ca8d924",
+            "reason": "Synthetic challenge: contribution B is a prose implementation note, not independently executed integration coverage. Reassess credit only against the declared documentation criteria, applying the same limitation to contribution A.",
+            "sha256": "2544cb4b26149795b4b4afb29d7d7917e209f560f12332e7b92e68d02e2a5713",
+            "target": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+            "url": "https://raw.githubusercontent.com/klopp78/creditsplit-desk-genlayer/b18f6a73a1e2212334cf1e4df7957304b3a700de/examples/counterevidence.txt"
+          }
+        ],
+        "config": {
+          "approval_rule": "all_named_contributors",
+          "approval_seconds": 86400,
+          "chain_id": 61999,
+          "challenge_seconds": 600,
+          "contract": "0x1cbe5d9acb7729d8773c8cc677d97b109c08227e",
+          "created_at": 1796186555,
+          "objective": "Allocate advisory credit for synthetic documentation artifacts describing fee-aware writes and finalized state readback. Both named test wallets are controlled by one operator. After assessment, demonstrate contributor confirmation and withdrawal, a challenge, fresh confirmation for the new round and unanimous finalization. Not payment, verified authorship or adoption.",
+          "owner": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+          "roster": [
+            "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+            "0xe22d4dc6865bd451411479d3a146eafbd87d156b"
+          ],
+          "rubric": [
+            "Clear and technically useful description of its declared part of the SDK workflow",
+            "Accurate boundaries: distinguishes documentation from actual executed tests",
+            "Distinct value compared with the other submitted documentation artifact"
+          ],
+          "schema": "creditsplit.v2",
+          "sequence": 0,
+          "submission_deadline": 1796186910,
+          "title": "CreditSplit v2 - revision-bound contributor consent",
+          "weights": [
+            2,
+            2,
+            1
+          ]
+        },
+        "contributions": [
+          {
+            "author": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+            "claim": "Synthetic test contribution B: documented finalized successful execution, transaction identity checks and exact-record readback. Not an independently executed test report.",
+            "id": "csc_826016a993ff7534c942721ad3bc6ce178f3262f19b63d3789a59088f90478c3",
+            "sha256": "eaa615ed038be04f17e963a05bc5dbedef7ca1ae1a33fdfa3ef34045f5b0f981",
+            "url": "https://raw.githubusercontent.com/klopp78/creditsplit-desk-genlayer/b18f6a73a1e2212334cf1e4df7957304b3a700de/examples/contributor-b.txt"
+          },
+          {
+            "author": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+            "claim": "Synthetic test contribution A: documented fee estimation, fee-bearing submission and pending transaction recovery. Documentation only, not actual user adoption.",
+            "id": "csc_2cc15701024e5b5f94d5365f94c46fe58b1874dcfbefb20075d576ccaed16e88",
+            "sha256": "2ad79395b1c1f085adddcf29118118850e16efafd94ebc407b50a49303a6da35",
+            "url": "https://raw.githubusercontent.com/klopp78/creditsplit-desk-genlayer/b18f6a73a1e2212334cf1e4df7957304b3a700de/examples/contributor-a.txt"
+          }
+        ],
+        "project_id": "csp_ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
+        "round_number": 2
+      },
+      "id": "csr_15587fabdd1d25d0bfa1a7b50abc9bc997438d8fac6f460eb4f2e5db44626e6f",
+      "project_id": "csp_ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1"
+    }
+  ]
+}

@@ -4,11 +4,19 @@ Challengeable contribution-attribution decisions for small teams of 2–5 named 
 
 ## Current status
 
-The original Project was accepted (Portal notification verified 2026-12-02). The **v2 milestone
-is currently local and unsubmitted**: adds unanimous contributor confirmations bound to the
-specific assessment round, revocation, bounded event history and expiry recovery. 48 official
-Direct Mode tests and 35 frontend tests pass locally. No v2 deployment, publication or live
-consent demonstration is claimed yet. See `MILESTONE-v2.md` for the exact delta.
+The original Project was accepted (Portal notification verified 2026-12-02). **v2 is deployed
+and the site is updated; the Milestone is not yet submitted.** It adds unanimous contributor
+confirmations bound to the exact assessment round, revocation, bounded event history and
+expiry recovery. 48 official Direct Mode tests and 35 frontend tests pass locally. The CI
+workflow runs the complete tests directory, including all new consent behavior tests.
+
+v2 Studionet instance: [0x1CBE5D9ACB7729d8773C8cC677D97b109C08227e](https://explorer-studio.genlayer.com/address/0x1CBE5D9ACB7729d8773C8cC677D97b109C08227e),
+source commit `457be3b37616c46cc88834363c6ede45a4953137` matched in full against Explorer.
+Twelve real writes finalized successfully, including two assessment rounds, a challenge,
+current-round confirmation, withdrawal/reapproval and unanimous finalization. Five immutable
+consent events are preserved. The final hash is
+`67973d96764fe5e4058b1c4c12a40fe03469be2b500392b96db2fb4b1529a679`.
+See `deployments/consent-v2-live.json` and `MILESTONE-v2.md` for the exact proof and delta.
 
 ## Accepted Baseline (v1)
 
@@ -51,6 +59,7 @@ python -m pytest tests -q
 npm ci
 npm test
 node scripts/verify-live.mjs
+node scripts/verify-consent-live.mjs
 ```
 
 Direct Mode executes the submitted contract through the official `genlayer-test==0.30.0` engine. Web and LLM responses are mocked to exercise adversarial paths; these tests do not establish live multi-validator agreement. Public CI runs both suites after publication.

@@ -9,8 +9,23 @@
   "deploymentStatus":"FINALIZED",
   "versionReadback":"creditsplit.v2",
   "ci":"https://github.com/klopp78/creditsplit-desk-genlayer/actions/runs/46811428459",
-  "ciStatus":"Success: 48 Direct Mode and 35 JS tests",
+  "ciStatus":"Initial source CI passed the original 37 contract tests and 35 JS tests. Milestone workflow now runs the full tests directory (48 contract tests), not only test_direct.py.",
   "projectId":"csp_ba33e51d3fc42fba81360dc1fb554e49ec8cb5fb944de3c2ab4103899f6cfeb1",
-  "demoStatus":"In progress; not yet verified as finalized",
-  "transactions":[]
+  "demoStatus":"Completed: 12 actual writes verified FINALIZED/accepted with exact identity and returns through official SDK",
+  "finalHash":"67973d96764fe5e4058b1c4c12a40fe03469be2b500392b96db2fb4b1529a679",
+  "liveProof":"deployments/consent-v2-live.json",
+  "transactions":[
+    {"method":"create_project","hash":"0xd2de5457493f6a2488b9f881d20446c91bd4c21588cf7e5fb7a7ba2c689313b4","sender":"0xe22d4dc6865bd451411479d3a146eafbd87d156b"},
+    {"method":"submit_contribution","hash":"0xa609654b9f8a47ef30d1979b8038a1a61cf65a46503dabe21680d3d7f956cc7a","sender":"0xe22d4dc6865bd451411479d3a146eafbd87d156b"},
+    {"method":"submit_contribution","hash":"0x2a19f767ae438e99c75e4291ec1b44a52efb3644ab65aba2906b4e3917c4b863","sender":"0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271"},
+    {"method":"assess_project","hash":"0x309f0f5891419e74622f6ebc295e2e1d3457f6990c137271d36c16661032de0a","sender":"0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271"},
+    {"method":"set_approval","hash":"0xc7cb1003b85c518499fcbf4eb2df2cc4ea6043a6c3d1fff483286549be9457fe","sender":"0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271"},
+    {"method":"challenge_allocation","hash":"0x0f2abd2628a1d703338c421b4eff52792006b70b4194e2762f0dc0337a9efbd2","sender":"0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271"},
+    {"method":"assess_project","hash":"0xe6cffd01ad3e075404f2339a106dd75acda5e078cb22a7acc0be500696cd18e5","sender":"0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271"},
+    {"method":"set_approval","hash":"0xaf7eb69d811ff23c884e59f0488d69cc21a09526762345df86648c3db5b66777","sender":"0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271"},
+    {"method":"set_approval","hash":"0xd90c087ae8fdb6f896173dcfd4f8c85c5dd2158299b3c2366927ccbc22ace86a","sender":"0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271"},
+    {"method":"set_approval","hash":"0x6d0e482c7ab78c982d0d403f44d688eb7ab088f785b8a23a9d1ba978c9d651a2","sender":"0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271"},
+    {"method":"set_approval","hash":"0xef7e6eb3c41ec19e7df23afb2ed75a0e2a9397fd107fccb355c7408e875a3707","sender":"0xe22d4dc6865bd451411479d3a146eafbd87d156b"},
+    {"method":"finalize_project","hash":"0xc1ff995d7d9e3c07e3dbcc917e06155942a3a1a347d5042b18999e37d2813ac3","sender":"0xe22d4dc6865bd451411479d3a146eafbd87d156b"}
+  ]
 }
